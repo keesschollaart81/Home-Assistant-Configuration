@@ -64,6 +64,7 @@ automation:
             - a0d7b954_ssh
             - a0d7b954_vscode
             - 7ad98f9c_zigbee2mqtt
+            - a0d7b954_unifi
             - addons_local
             - core_duckdns
             - core_mariadb
@@ -75,7 +76,6 @@ automation:
             - share
             - ssl
             - media
-            - /backup/unifi/autobackup
       - service: notify.mobile_app_iphone_kees
         data:
             title: "Snapshot created"
