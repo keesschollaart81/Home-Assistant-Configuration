@@ -45,7 +45,7 @@ sonos:
     hosts:
       - 192.168.1.110
       - 192.168.1.108
-      - 192.168.1.98
+      - 192.168.1.119
 auth:
 mobile_app:
 media_source:
