@@ -9,7 +9,6 @@ input_boolean:
   camera_motion_notifications:
     name: "Camera motion notifications"
     icon: mdi:cctv
-    initial: true
 
 automation:
   - id: 'axis_vmd_backyard_notification'
