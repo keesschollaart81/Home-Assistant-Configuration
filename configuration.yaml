@@ -41,12 +41,6 @@ frontend:
 config:
 my:
 ios:
-sonos:
-  media_player:
-    hosts:
-      - 192.168.1.110
-      - 192.168.1.108
-      - 192.168.1.119
 auth:
 mobile_app:
 media_source:
@@ -75,16 +69,14 @@ lovelace:
 
 recorder:
   db_url: !secret recorder_db_url
-  auto_purge: 2
-  purge_keep_days: 2
+  auto_purge: true
+  purge_keep_days: 14
 logbook:
 
 logger:
   default: warn
   logs:
     homeassistant.components.mqtt: info
-    homeassistant.components.shell_command: debug
-    homeassistant.components.google_assistant: debug
 
 sun:
   # - platform: local_file
@@ -136,7 +128,7 @@ person:
     id: jasmijn
     user_id: f9a4912413e7498aa7cd263eea65c781
     device_trackers:
-      - device_tracker.iphone_van_jasmij
+      - device_tracker.iphone_van_jasmijn
 
 zone:
   - name: Thuis
@@ -174,5 +166,4 @@ amcrest:
 #   platform: smart_life
 
 shell_command:
-  install_imagemagick: "apk add --update imagemagick"
   clean_up: /config/shell_commands/clean-up.sh
