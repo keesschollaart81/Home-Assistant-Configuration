@@ -39,6 +39,7 @@ group:
 system_health:
 frontend:
 config:
+my:
 ios:
 sonos:
   media_player:
