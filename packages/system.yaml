@@ -39,7 +39,6 @@ automation:
       platform: homeassistant
       event: start
     action:
-    - service: shell_command.install_imagemagick
     - service: notify.mobile_app_iphone_kees
       data:
           title: "Hassio boots"
