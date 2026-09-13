@@ -389,6 +389,33 @@ automation:
         target:
           entity_id: button.df_75_a7_27_cb_97_switch_off
 
+  - id: coffee_machine_off_at_goodnight_or_away
+    alias: Coffee machine off at goodnight or when everyone left
+    trigger:
+      - trigger: state
+        entity_id: input_boolean.google_goodnight_routine
+        to: "on"
+      - trigger: state
+        entity_id: group.everyone
+        to: "not_home"
+        for: "00:05:00"
+    condition:
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: sensor.df_75_a7_27_cb_97_state
+            state:
+              - "Off"
+              - "unavailable"
+              - "unknown"
+    action:
+      - wait_template: "{{ is_state('sensor.df_75_a7_27_cb_97_state', 'Ready') }}"
+        timeout: "00:15:00"
+        continue_on_timeout: false
+      - action: button.press
+        target:
+          entity_id: button.df_75_a7_27_cb_97_switch_off
+
   # - id: TVXBoxPlugOnWhenMotion
   #   alias: TV 7 XBOX plug on when motion
   #   trigger:
