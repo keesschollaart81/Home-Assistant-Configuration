@@ -363,6 +363,32 @@ automation:
       - action: homeassistant.turn_on
         entity_id: scene.eating
 
+  # Relies on the machine's own auto-off being set longer than 30 min;
+  # that stays as the fallback if HA or Bluetooth is down.
+  - id: coffee_machine_off_when_living_room_empty
+    alias: Coffee machine off after 30 min without motion
+    trigger:
+      - trigger: state
+        entity_id: binary_sensor.0x00158d000222df56_occupancy
+        to: "off"
+        for: "00:30:00"
+      - trigger: state
+        entity_id: sensor.df_75_a7_27_cb_97_state
+        to: "Ready"
+        for: "00:30:00"
+    condition:
+      - condition: state
+        entity_id: sensor.df_75_a7_27_cb_97_state
+        state: "Ready"
+      - condition: state
+        entity_id: binary_sensor.0x00158d000222df56_occupancy
+        state: "off"
+        for: "00:30:00"
+    action:
+      - action: button.press
+        target:
+          entity_id: button.df_75_a7_27_cb_97_switch_off
+
   # - id: TVXBoxPlugOnWhenMotion
   #   alias: TV 7 XBOX plug on when motion
   #   trigger:
