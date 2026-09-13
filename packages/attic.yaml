@@ -169,6 +169,52 @@ automation:
                 title: "Turn off"
                 icon: "sfsymbols:person.crop.circle.badge.exclam"
 
+  - id: attic_airco_off_after_working_hours
+    alias: "Attic airco off after working hours"
+    trigger:
+      - trigger: time
+        at: "18:00:00"
+    condition:
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.airco_zolder
+            state:
+              - "off"
+              - "unavailable"
+              - "unknown"
+    action:
+      - variables:
+          keep_on_action: "KEEP_AIRCO_ON_{{ context.id }}"
+      - action: notify.mobile_app_iphone_kees
+        data:
+          message: "Airco will be turned off in 15m"
+          data:
+            tag: "attic_airco_off"
+            actions:
+              - action: "{{ keep_on_action }}"
+                title: "Keep on"
+                icon: "sfsymbols:snowflake"
+      - wait_for_trigger:
+          - trigger: event
+            event_type: mobile_app_notification_action
+            event_data:
+              action: "{{ keep_on_action }}"
+        timeout: "00:15:00"
+        continue_on_timeout: true
+      - if:
+          - condition: template
+            value_template: "{{ wait.trigger is none }}"
+        then:
+          - action: climate.turn_off
+            target:
+              entity_id: climate.airco_zolder
+      - action: notify.mobile_app_iphone_kees
+        data:
+          message: "clear_notification"
+          data:
+            tag: "attic_airco_off"
+
   - alias: "Turn off WFH plug notification"
     trigger:
       - trigger: event
