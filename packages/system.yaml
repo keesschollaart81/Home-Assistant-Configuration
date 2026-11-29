@@ -57,6 +57,7 @@ automation:
       - service: hassio.backup_partial
         data:
           name: "Automated Backup"
+          homeassistant: true
           addons:
             - 7be23ff5_dropbox_sync
             - core_git_pull
@@ -71,7 +72,6 @@ automation:
             - core_samba
             - core_ssh
           folders:
-            - homeassistant
             - share
             - ssl
             - media
