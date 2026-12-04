@@ -416,6 +416,82 @@ automation:
         target:
           entity_id: button.df_75_a7_27_cb_97_switch_off
 
+  # On 2026-12-04 an unknown Spotify account played loud music on the Beam
+  # via Spotify Connect. Alert with whatever evidence HA has at that moment
+  # (volume + network clients that just joined via UniFi) and offer a stop button.
+  - id: beam_spotify_connect_alert
+    alias: Alert when Spotify Connect starts playing on the Beam
+    mode: single
+    trigger:
+      - trigger: state
+        entity_id: media_player.sonos_beam
+        to: "playing"
+    condition:
+      - condition: template
+        value_template: "{{ state_attr('media_player.sonos_beam', 'source') == 'Spotify Connect' }}"
+    action:
+      - variables:
+          volume: "{{ (state_attr('media_player.sonos_beam', 'volume_level') | float(0) * 100) | round }}"
+          track: >-
+            {{ state_attr('media_player.sonos_beam', 'media_artist') or '?' }} -
+            {{ state_attr('media_player.sonos_beam', 'media_title') or '?' }}
+          recent_clients: >-
+            {{ states.device_tracker
+               | selectattr('attributes.source_type', 'defined')
+               | selectattr('attributes.source_type', 'eq', 'router')
+               | selectattr('state', 'eq', 'home')
+               | selectattr('last_changed', 'gt', now() - timedelta(minutes=30))
+               | map(attribute='name') | join(', ') or 'none' }}
+      - action: notify.mobile_app_iphone_kees
+        data:
+          title: "Spotify Connect on the Beam"
+          message: >-
+            {{ track }} at {{ volume }}% volume ({{ now().strftime('%H:%M:%S') }}).
+            Network clients joined in the last 30 min: {{ recent_clients }}.
+          data:
+            actions:
+              - action: STOP_BEAM_SPOTIFY
+                title: Stop and lower volume
+      # Don't spam on play/pause toggling of the same session.
+      - delay: "00:05:00"
+
+  - id: beam_spotify_connect_stop_action
+    alias: Stop the Beam from the Spotify Connect alert
+    trigger:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: STOP_BEAM_SPOTIFY
+    action:
+      - action: media_player.media_pause
+        target:
+          entity_id: media_player.sonos_beam
+      - action: media_player.volume_set
+        target:
+          entity_id: media_player.sonos_beam
+        data:
+          volume_level: 0.15
+
+  # UniFi registers a tracker for every client it has never seen before
+  # (disabled by default), so a registry create means a new device on the LAN.
+  - id: new_network_client_alert
+    alias: Alert when a new device joins the network
+    trigger:
+      - trigger: event
+        event_type: entity_registry_updated
+        event_data:
+          action: create
+    condition:
+      - condition: template
+        value_template: >-
+          {{ trigger.event.data.entity_id.startswith('device_tracker.')
+             and trigger.event.data.entity_id in integration_entities('unifi') }}
+    action:
+      - action: notify.mobile_app_iphone_kees
+        data:
+          title: "New device on the network"
+          message: "{{ trigger.event.data.entity_id }} joined at {{ now().strftime('%H:%M:%S') }}"
+
   # - id: TVXBoxPlugOnWhenMotion
   #   alias: TV 7 XBOX plug on when motion
   #   trigger:
