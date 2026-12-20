@@ -13,12 +13,6 @@ homeassistant:
     light.0x00158d0004f819c9_light:
       friendly_name: "Living Room - Cabinet Lights"
       icon: mdi:file-cabinet
-    
-
-      
-input_boolean:
-  fish_got_food:
-    initial: off
 
 light: 
   - platform: group
