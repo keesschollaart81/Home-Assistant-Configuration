@@ -82,6 +82,8 @@ automation:
     triggers:
       - trigger: state
         entity_id: binary_sensor.attic_switch
+        not_from: [unavailable, unknown]
+        not_to: [unavailable, unknown]
     actions:
       - action: light.toggle
         entity_id: light.attic_ceiling_led_strip

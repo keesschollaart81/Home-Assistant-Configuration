@@ -9,8 +9,8 @@ automation:
     triggers:
       - trigger: state
         entity_id: event.0x00158d0002138221_action
-        not_from: unavailable
-        not_to: unavailable
+        not_from: [unavailable, unknown]
+        not_to: [unavailable, unknown]
     conditions:
       - condition: state
         entity_id: event.0x00158d0002138221_action

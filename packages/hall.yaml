@@ -42,7 +42,9 @@ automation:
     alias: Toggle the lighs when switch is flipped
     triggers: 
     - trigger: state
-      entity_id: binary_sensor.hall_switch 
+      entity_id: binary_sensor.hall_switch
+      not_from: [unavailable, unknown]
+      not_to: [unavailable, unknown]
     actions: 
     - action: light.toggle
       data:
