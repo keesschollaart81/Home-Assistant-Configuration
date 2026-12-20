@@ -1,14 +1,3 @@
-homeassistant:
-  customize:
-    sensor.0x00158d0001f5358e_pressure:
-      friendly_name: Sleeping Room - Environment Sensor Pressure
-    sensor.0x00158d0001f5358e_humidity:
-      friendly_name: Sleeping Room - Environment Sensor Humidity
-    sensor.0x00158d0001f5358e_temperature:
-      friendly_name: Sleeping Room - Environment Sensor Temperature
-    sensor.0x00158d0001f5358e_battery:
-      friendly_name: Sleeping Room - Environment Sensor Battery
-
 automation:
   - alias: "Airco reminder at 20:00"
     trigger:

@@ -1,50 +1,10 @@
 homeassistant:
   customize:
     light.shellydimmer2_e8db84d2e4d6:
-      friendly_name: Kitchen
       icon: mdi:ceiling-light
 
     light.shellydimmer2_e8db84d2ed82:
-      friendly_name: Table Lights
       icon: mdi:string-lights
-
-    binary_sensor.0x00158d000222df56_occupancy:
-      friendly_name: Living Room - Motion
-
-    sensor.0x00158d000222df56_illuminance:
-      friendly_name: Living Room - Illuminance
-
-    sensor.0x00158d000222df56_battery:
-      friendly_name: Living Room - Motion Sensor Battery
-
-    event.0x00158d0001639d5a_action:
-      friendly_name: Living Room - Switch Left
-
-    sensor.0x00158d0001639d5a_battery:
-      friendly_name: Living Room - Switch Left Battery
-
-    event.0x00158d0001710729_action:
-      friendly_name: Living Room - Switch Right
-
-    sensor.0x00158d0001710729_battery:
-      friendly_name: Living Room - Switch Right Battery
-
-    binary_sensor.0x00158d00027743b7_water_leak:
-      friendly_name: Coffee Machine water reservoir
-    sensor.0x00158d00027743b7_battery:
-      friendly_name: Coffee Machine water reservoir - Battery
-
-    sensor.0x00158d0004a0166e_humidity:
-      friendly_name: "Living Room - Humidity"
-
-    sensor.0x00158d0004a0166e_pressure:
-      friendly_name: "Living Room - Pressure"
-
-    sensor.0x00158d0004a0166e_temperature:
-      friendly_name: "Living Room - Temperature"
-
-    sensor.0x00158d0004a0166e_battery:
-      friendly_name: "Living Room - Sensor Battery"
 
     # light.0x00158d00058d0cdf:
     #   friendly_name: "Living Room - Couch Bulb"
@@ -58,41 +18,9 @@ homeassistant:
     #   friendly_name: "Bench Electra"
     #   icon: mdi:dog
 
-    switch.0x84ba20fffe6ac2c7:
-      friendly_name: "Couch Corner Plug (1)"
-    sensor.0x84ba20fffe6ac2c7_energy:
-      friendly_name: "Couch Corner Plug (1)"
-    sensor.0x84ba20fffe6ac2c7_power:
-      friendly_name: "Couch Corner Plug (1) - Power" 
-
-    switch.0x943469fffe716cf4:  
-      friendly_name: "TV & Xbox Plug (2)"
-    sensor.0x943469fffe716cf4_energy:  
-      friendly_name: "TV & Xbox Plug (2)"
-    sensor.0x943469fffe716cf4_power:  
-      friendly_name: "TV & Xbox Plug (2) - Power"
-
-    switch.0x943469fffe716b2c:  
-      friendly_name: "Fridge Plug (3)" 
-    sensor.0x943469fffe716b2c_energy:  
-      friendly_name: "Fridge Plug (3)"
-    sensor.0x943469fffe716b2c_power:  
-      friendly_name: "Fridge Plug (3) - Power"
-
-    switch.shellyplus1_80646fdaacf0_switch_0:
-      friendly_name: Light trapkast
-
-    binary_sensor.0x00158d000ad82338_contact:
-      friendly_name: Trapkast deur
-
-    sensor.0x00158d000ad82338_battery:
-      friendly_name: Trapkast Door - Battery
-
     # light.0x00158d00097057c6:
     #   friendly_name: Bench bulb
 
-    light.shellyplusrgbwpm_d8132add30ac_rgbw_light_0:
-      friendly_name: Led strip bench
       
 input_boolean:
   fish_got_food:
@@ -130,7 +58,6 @@ scene:
       light.shellyplusrgbwpm_d8132add30ac_rgbw_light_0:
         state: "on"
         brightness: 40 
-
 
   - name: Eating
     entities: 
@@ -507,7 +434,6 @@ automation:
           entity_id: scene.living_room_lights_off
       # - action: homeassistant.turn_off
       #   entity_id: switch.0x943469fffe716cf4
-
 
   - alias: Confirm Thermostat
     id: confirm_thermostat

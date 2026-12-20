@@ -2,47 +2,7 @@ homeassistant:
   customize:
     light.bathroom_main_lights:
       friendly_name: Bathroom - Main Light 
-    light.0x086bd7fffe19c7a1_light:
-      friendly_name: Bathroom - Main Light 1 
-    light.0x086bd7fffe363173_light:
-      friendly_name: Bathroom - Main Light 2
       
-    binary_sensor.shelly1minig3_84fce63c1ad8_input_0_input:
-      friendly_name: Bathroom - Switch 
-
-    switch.shelly1minig3_84fce63c1ad8_switch_0:
-      friendly_name: Bathroom - Main Light Relay 
-
-    light.0x000b57fffed598bc_light:
-      friendly_name: Bathroom - Mirror Light
-    sensor.0x000b57fffed598bc_linkquality:
-      friendly_name: Bathroom - Mirror Light Linkquality
-
-    sensor.0x00158d000a843b7c_pressure:
-      friendly_name: Bathroom - Environment Sensor Pressure
-    sensor.0x00158d000a843b7c_humidity:
-      friendly_name: Bathroom - Environment Sensor Humidity
-    sensor.0x00158d000a843b7c_temperature:
-      friendly_name: Bathroom - Environment Sensor Temperature
-    sensor.0x00158d000a843b7c_battery:
-      friendly_name: Bathroom - Environment Sensor Battery
-
-
-    binary_sensor.0x00158d0002e2e35e_occupancy:
-      friendly_name: Bathroom - Occupancy
-    sensor.0x00158d0002e2e35e_battery:
-      friendly_name: Bathroom - Occupancy Battery
-    sensor.0x00158d0002e2e35e_illuminance:
-      friendly_name: Bathroom - Occupancy Illuminance
-    sensor.0x00158d0002e2e35e_linkquality:
-      friendly_name: Bathroom - Occupancy Linkquality
-
-    binary_sensor.0x00158d0003120fb3_contact:
-      friendly_name: Bathroom - Door Contact
-    sensor.0x00158d0003120fb3_battery:
-      friendly_name: Bathroom - Door Battery
-    sensor.0x00158d0003120fb3_linkquality:
-      friendly_name: Bathroom - Door Link Quality
 
 light:
   - platform: group

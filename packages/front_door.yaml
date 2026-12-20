@@ -44,10 +44,3 @@ automation:
             # /media/<x> on disk is served as /media/local/<x> over http
             image: "/media/local/motion/front_door_open_too_long_latest.png"
  
-homeassistant:
-  customize:
-    binary_sensor.0x00158d000208e0e0_contact:
-      friendly_name: Front door
-
-    sensor.0x00158d000208e0e0_battery:
-      friendly_name: Front Door - Battery

@@ -1,20 +1,6 @@
 
 homeassistant:
   customize: 
-    binary_sensor.0x00158d0001f9faa1_occupancy:
-        friendly_name: Hallway - Motion
-
-    sensor.0x00158d0001f9faa1_illuminance:
-        friendly_name: Hallway - Illuminance
-
-    sensor.0x00158d0001f9faa1_battery:
-        friendly_name: Hallway - Motion Sensor Battery 
-
-    light.0x90fd9ffffe10c5d1_light:
-        friendly_name: Hall Light 1
-
-    light.0x90fd9ffffe135ab2_light:
-        friendly_name: Hall Light 2
 
     light.hall_light:
         friendly_name: Hall Light
@@ -23,29 +9,10 @@ homeassistant:
     timer.hallway_lights_off_in :
       friendly_name: Hallway lights off in 
       
-    switch.0x84ba20fffe65522c:
-      friendly_name: Fuse Box Plug (8) 
-    sensor.0x84ba20fffe65522c_energy:
-      friendly_name: Fuse Box Plug (8)
-    sensor.0x84ba20fffe65522c_power:
-      friendly_name: Fuse Box Plug (8) - Power
-
-    switch.0xe0798dfffeb9108b:
-      friendly_name: Dishwasher Plug (9) 
-    sensor.0xe0798dfffeb9108b_energy:
-      friendly_name: Dishwasher Plug (9)
-    sensor.0xe0798dfffeb9108b_power:
-      friendly_name: Dishwasher Plug (9) - Power
 
     switch.0xe0798dfffeb91086:
       icon: mdi:flow
-      friendly_name: Backyard Lights Plug (10) 
-    sensor.0xe0798dfffeb91086_energy:
-      friendly_name: Backyard Lights Plug (10)
-    sensor.0xe0798dfffeb91086_power:
-      friendly_name: Backyard Lights Plug (10) - Power
 
-      
 automation:
   - id: 'LightOnInHallwayWhenMotion'
     alias: Enable lights in hallway when there is motion

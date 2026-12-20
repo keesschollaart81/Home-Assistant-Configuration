@@ -1,22 +1,13 @@
 homeassistant:
   customize:
     light.shellydimmer2_40f5200033ef:
-      friendly_name: Lights Hallway 1st floor
       icon: mdi:ceiling-light
 
     light.shellydimmer2_485519f2af15:
-      friendly_name: Lights Jasmijn
       icon: mdi:ceiling-light
         
     timer.hallway_1st_floor_dimmer_lights_off_in:
       friendly_name: Hallway 1st floor lights off in
-
-    binary_sensor.0x00158d0002e2ab4d_occupancy:
-      friendly_name: Hallway 1st floor motion
-
-    sensor.0x00158d0002e2ab4d_battery:
-      friendly_name: Hallway 1st Floor - Motion Sensor Battery
-
 
 automation:  
   - id: "LightOnInHallway1stFloorWhenActivity"
