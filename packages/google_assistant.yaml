@@ -25,7 +25,7 @@ google_assistant:
       expose: true
       aliases:
         - Hal beneden
-    light.hallway_1st_floor_light:
+    light.shellydimmer2_40f5200033ef:
       name: Hal boven
       expose: true
       aliases:
