@@ -12,14 +12,14 @@ homeassistant:
 automation:  
   - id: "LightOnInHallway1stFloorWhenActivity"
     alias: Enable lights in hallway on the first floor when there is activity
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d0002e2ab4d_occupancy
         to: "on"
-    action:
-      - service: light.turn_on
+    actions:
+      - action: light.turn_on
         entity_id: light.shellydimmer2_40f5200033ef
-        data_template:
+        data:
           transition: 0
           brightness: >
             {% if now().hour > 21 %}30
@@ -28,51 +28,54 @@ automation:
             {% elif now().hour < 8 %}100
             {% else %}250
             {% endif %}
-      - service: timer.start
+      - action: timer.start
         data:
           entity_id: timer.hallway_1st_floor_dimmer_lights_off_in
 
   - id: "LightOffInHallwayAfter3minutes"
     alias: Turn off the lights in the hallway 1st floor after x
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: light.shellydimmer2_40f5200033ef
-    action:
-      - service: timer.start
+    actions:
+      - action: timer.start
         data:
           entity_id: timer.hallway_1st_floor_dimmer_lights_off_in
 
-  - alias: Turn off hallway 1st floor lights 3 minutes after trigger
-    trigger:
-      platform: event
+  - id: turn_off_hallway_1st_floor_lights_3_minutes_after_trigger
+    alias: Turn off hallway 1st floor lights 3 minutes after trigger
+    triggers:
+      trigger: event
       event_type: timer.finished
       event_data:
         entity_id: timer.hallway_1st_floor_dimmer_lights_off_in
-    action:
-      service: light.turn_off
+    actions:
+      action: light.turn_off
       data:
         transition: 0
         entity_id:
           - light.shellydimmer2_40f5200033ef 
 
-  - alias: "Trigger timer when lights are turned on for room Jasmijn"
-    trigger:
-      platform: state
+  - id: trigger_timer_when_lights_are_turned_on_for_room_jasmijn
+    alias: "Trigger timer when lights are turned on for room Jasmijn"
+    triggers:
+      trigger: state
       entity_id: light.shellydimmer2_485519f2af15
       to: "on"
-    action:
-      - service: timer.start
+    actions:
+      - action: timer.start
         data:
           entity_id: timer.room_jasmijn_lights_off_in
 
-  - alias: Turn off lights Jasmijn after 1hr
-    trigger:
-      platform: event
+  - id: turn_off_lights_jasmijn_after_1hr
+    alias: Turn off lights Jasmijn after 1hr
+    triggers:
+      trigger: event
       event_type: timer.finished
       event_data:
         entity_id: timer.room_jasmijn_lights_off_in
-    action:
-      service: light.turn_off
+    actions:
+      action: light.turn_off
       data:
         transition: 0
         entity_id:

@@ -10,44 +10,44 @@ homeassistant:
 automation:
   - id: 'TuinlichtAanBijZonsondergang'
     alias: 'TuinlichtAanBijZonsondergang'
-    trigger:
-      platform: sun
+    triggers:
+      trigger: sun
       event: sunset
       offset: "-00:45:00"
-    action:
-      service: homeassistant.turn_on
+    actions:
+      action: homeassistant.turn_on
       entity_id: switch.0xe0798dfffeb91086
 
   - id: 'TuinlichtUitNaEenTijdje'
     alias: 'TuinlichtUitNaEenTijdje'
-    trigger:
-    - platform: time
+    triggers:
+    - trigger: time
       at: '23:30:00'
       # platform: sun
       # event: sunset
       # offset: "+02:00:00"
-    action:
-      service: homeassistant.turn_off
+    actions:
+      action: homeassistant.turn_off
       entity_id: switch.0xe0798dfffeb91086
 
   - id: 'TuinlichtAanVoorZonsopkomst'
     alias: 'TuinlichtAanVoorZonsopkomst' 
-    trigger:
-      platform: sun
+    triggers:
+      trigger: sun
       event: sunrise
       offset: "-00:45:00"
-    action:
-      service: homeassistant.turn_on
+    actions:
+      action: homeassistant.turn_on
       entity_id: switch.0xe0798dfffeb91086
 
   - id: 'TuinlichtUitNaZonsopkomst'
     alias: 'TuinlichtUitNaZonsopkomst'
-    trigger:
-      platform: sun
+    triggers:
+      trigger: sun
       event: sunrise
       offset: "00:45:00"
-    action:
-      service: homeassistant.turn_off
+    actions:
+      action: homeassistant.turn_off
       entity_id: switch.0xe0798dfffeb91086
   
           

@@ -15,16 +15,16 @@ automation:
     alias: "Camera VMD - Backyard motion notification"
     mode: single
     max_exceeded: silent
-    trigger:
+    triggers:
       - trigger: state
         entity_id: binary_sensor.backyard_axis_m4308_ple_b8a44f46b9dc_vmd4_ha
         from: "off"
         to: "on"
-    condition:
+    conditions:
       - condition: state
         entity_id: input_boolean.camera_motion_notifications
         state: "on"
-    action:
+    actions:
       - action: camera.snapshot
         target:
           entity_id: camera.m4308_backyard
@@ -47,16 +47,16 @@ automation:
     alias: "Camera VMD - Living Room motion notification"
     mode: single
     max_exceeded: silent
-    trigger:
+    triggers:
       - trigger: state
         entity_id: binary_sensor.m1075_l_0_vmd4_camera1profile2
         from: "off"
         to: "on"
-    condition:
+    conditions:
       - condition: state
         entity_id: input_boolean.camera_motion_notifications
         state: "on"
-    action:
+    actions:
       - action: camera.snapshot
         target:
           entity_id: camera.m1075_l_0

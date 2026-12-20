@@ -6,54 +6,55 @@ timer:
 automation:
   - id: toilet_button
     alias: Toilet Switch
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: event.0x00158d0002138221_action
         not_from: unavailable
         not_to: unavailable
-    condition:
+    conditions:
       - condition: state
         entity_id: event.0x00158d0002138221_action
         attribute: event_type
         state: "single"
-    action:
-      - service: light.toggle
+    actions:
+      - action: light.toggle
         data:
           entity_id: light.0xf84477fffe7b4595
 
   - id: "ToiletLightsOnWhenMotion"
     alias: Turn on the toilet lights when motion is detected
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d0002e2eecc_occupancy
         to: "on"
-    action:
-      - service: light.turn_on
+    actions:
+      - action: light.turn_on
         data:
           entity_id: light.0xf84477fffe7b4595
-      - service: timer.cancel
+      - action: timer.cancel
         data:
           entity_id: timer.toilet_lights_off_in
 
   - id: "ToiletLightsOffAfterNminutesNoMotion"
-    alias: Turn on the toilet lights when motion is detected
-    trigger:
-      - platform: state
+    alias: Start the toilet lights timer when motion stops
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d0002e2eecc_occupancy
         to: "off"
-    action: 
-      - service: timer.start
+    actions: 
+      - action: timer.start
         data:
           entity_id: timer.toilet_lights_off_in
 
-  - alias: Turn off lights in the toilet after x minutes
-    trigger:
-      platform: event
+  - id: turn_off_lights_in_the_toilet_after_x_minutes
+    alias: Turn off lights in the toilet after x minutes
+    triggers:
+      trigger: event
       event_type: timer.finished
       event_data:
         entity_id: timer.toilet_lights_off_in
-    action:
-      service: light.turn_off
+    actions:
+      action: light.turn_off
       data:
         entity_id:
           - light.0xf84477fffe7b4595

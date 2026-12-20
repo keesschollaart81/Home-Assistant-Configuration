@@ -16,78 +16,80 @@ homeassistant:
 automation:
   - id: 'LightOnInHallwayWhenMotion'
     alias: Enable lights in hallway when there is motion
-    trigger: 
-    - platform: state
+    triggers: 
+    - trigger: state
       entity_id: binary_sensor.0x00158d0001f9faa1_occupancy 
       to: 'on'
-    - platform: state
+    - trigger: state
       entity_id: binary_sensor.0x00158d000208e0e0_contact #front door opens
       to: 'on'
-    condition: 
+    conditions: 
       - condition: state
         entity_id: sun.sun
         state: 'below_horizon'
       - condition: state
         entity_id: input_boolean.google_goodnight_routine
         state: "off"
-    action: 
-    - service: light.turn_on
+    actions: 
+    - action: light.turn_on
       data:
         entity_id: light.hall_light 
-    - service: timer.cancel
+    - action: timer.cancel
       data:
         entity_id: timer.hallway_lights_off_in
 
   - id: 'ToggleLightsForHallwaySwitch'
     alias: Toggle the lighs when switch is flipped
-    trigger: 
-    - platform: state
+    triggers: 
+    - trigger: state
       entity_id: binary_sensor.hall_switch 
-    action: 
-    - service: light.toggle
+    actions: 
+    - action: light.toggle
       data:
         entity_id: light.hall_light 
-    - service: timer.start
+    - action: timer.start
       data:
         entity_id: timer.hallway_lights_off_in
         duration: '00:10:00' # when manually switched, keep running longer
  
-  - alias: Doorbell Pressed
+  - id: doorbell_pressed
+    alias: Doorbell Pressed
     description: "Trigger when Amcrest Button Press Event Fires"
-    trigger:
-      - platform: event
+    triggers:
+      - trigger: event
         event_type: amcrest
         event_data:
           event: "CallNoAnswered"
           payload:
             action: "Start"
-    action: 
-    - service: light.turn_on
+    actions: 
+    - action: light.turn_on
       data:
         entity_id: light.hall_light 
-    - service: timer.start
+    - action: timer.start
       data:
         entity_id: timer.hallway_lights_off_in
  
   - id: 'LightOffInHallwayWhenNoActivity'
     alias: Disable lights in hallway when there is no activity
-    trigger:
-    - platform: state
+    triggers:
+    - trigger: state
       entity_id: binary_sensor.0x00158d0001f9faa1_occupancy 
       to: 'off'
-    action:  
-    - service: timer.start
+    actions:  
+    - action: timer.start
       data:
         entity_id: timer.hallway_lights_off_in
 
-  - alias: Turn off hallway lights 3 minutes after trigger
-    trigger:
-      platform: event
+  - id: turn_off_hallway_lights_3_minutes_after_trigger
+    alias: Turn off hallway lights 3 minutes after trigger
+    triggers:
+      trigger: event
       event_type: timer.finished
       event_data:
         entity_id: timer.hallway_lights_off_in
-    action:
-      service: light.turn_off
+    actions:
+      action: light.turn_off
       data: 
         entity_id:
           - light.hall_light 

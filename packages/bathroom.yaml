@@ -23,41 +23,44 @@ timer:
     duration: "00:00:10"
 
 automation:
-  - alias: "Switch bathroom lights when switch is used"
-    trigger:
-      - platform: state
+  - id: switch_bathroom_lights_when_switch_is_used
+    alias: "Switch bathroom lights when switch is used"
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.shelly1minig3_84fce63c1ad8_input_0_input
         from: "off"
         to: "on"
-      - platform: state
+      - trigger: state
         entity_id: binary_sensor.shelly1minig3_84fce63c1ad8_input_0_input
         from: "on"
         to: "off"
-    action:
-      - service: light.toggle
+    actions:
+      - action: light.toggle
         entity_id: light.bathroom_lights
-        data_template:
+        data:
           brightness: "200"
-      - service: timer.start
+      - action: timer.start
         data:
           entity_id: timer.bathroom_just_turned_off_the_lights
  
-  - alias: "Reset light timer when motion"
-    trigger:
-      platform: state
+  - id: reset_light_timer_when_motion
+    alias: "Reset light timer when motion"
+    triggers:
+      trigger: state
       entity_id: binary_sensor.0x00158d0002e2e35e_occupancy
       to: "on"
-    action:
-      - service: timer.start
+    actions:
+      - action: timer.start
         data:
           entity_id: timer.bathroom_lights_off_in
 
-  - alias: "Turn on bathroom mirror light when door is opened"
-    trigger:
-      - platform: state
+  - id: turn_on_bathroom_mirror_light_when_door_is_opened
+    alias: "Turn on bathroom mirror light when door is opened"
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d0003120fb3_contact
         to: "on"
-    condition: 
+    conditions: 
       condition: and
       conditions: #when exiting the bathroom, usually the switch is used to turn off te lights, dont turn them back on again
       - condition: state 
@@ -66,23 +69,24 @@ automation:
       - condition: state
         entity_id: input_boolean.google_goodnight_routine
         state: "off"
-    action:
-      - service: light.turn_on
+    actions:
+      - action: light.turn_on
         entity_id: light.bathroom_lights
-        data_template:
+        data:
           brightness: >
             {% if now().hour > 20 %}100
             {% elif now().hour < 5 %}50
             {% elif now().hour < 8 %}100
             {% else %}200
             {% endif %}  
-      - service: timer.start
+      - action: timer.start
         data:
           entity_id: timer.bathroom_lights_off_in
 
-  - alias: Turn off bathroom lights after x minutes
-    trigger:
-      platform: event
+  - id: turn_off_bathroom_lights_after_x_minutes
+    alias: Turn off bathroom lights after x minutes
+    triggers:
+      trigger: event
       event_type: timer.finished
       event_data:
         entity_id: timer.bathroom_lights_off_in
@@ -90,8 +94,8 @@ automation:
     #   - condition: numeric_state
     #     below: 70 #showering 
     #     entity_id: sensor.0x00158d000a843b7c_humidity
-    action:
-      service: light.turn_off
+    actions:
+      action: light.turn_off
       data:
         entity_id:
           - light.bathroom_lights

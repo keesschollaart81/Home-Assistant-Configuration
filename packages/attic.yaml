@@ -20,20 +20,21 @@ input_boolean:
     initial: false
 
 automation:
-  - alias: "Attic Auto-off Notification"
-    trigger:
+  - id: attic_auto_off_notification
+    alias: "Attic Auto-off Notification"
+    triggers:
       trigger: state
       entity_id: binary_sensor.0x842e14fffe4b54f2_occupancy
       to: "off"
       for: "01:00:00"
-    condition:
+    conditions:
       - condition: state
         entity_id: device_tracker.iphone_kees
         state: "home"
       - condition: state
         entity_id: switch.0x943469fffe7169b3
         state: "on"
-    action:
+    actions:
       - action: notify.mobile_app_iphone_kees
         data:
           message: "Attic lights and airco will turn off in 15 minutes. Tap to keep on."
@@ -64,42 +65,46 @@ automation:
           data:
             tag: "attic_auto_off"
 
-  - alias: Motion Detection - Attic Light on
-    trigger:
+  - id: motion_detection_attic_light_on
+    alias: Motion Detection - Attic Light on
+    triggers:
       trigger: state
       entity_id: binary_sensor.0x842e14fffe4b54f2_occupancy
       to: "on"
-    action:
+    actions:
       - action: light.turn_on
         entity_id: light.attic_ceiling_led_strip
       - action: input_boolean.turn_off
         entity_id: input_boolean.attic_keep_on_requested
 
-  - alias: "Turn on attic lights via switch"
-    trigger:
+  - id: turn_on_attic_lights_via_switch
+    alias: "Turn on attic lights via switch"
+    triggers:
       - trigger: state
         entity_id: binary_sensor.attic_switch
-    action:
+    actions:
       - action: light.toggle
         entity_id: light.attic_ceiling_led_strip
 
-  - alias: "Turn off the lights after working hours"
-    trigger:
+  - id: turn_off_the_lights_after_working_hours
+    alias: "Turn off the lights after working hours"
+    triggers:
       trigger: time
       at: "18:00:00"
-    action:
+    actions:
       - action: light.turn_off
         entity_id: light.attic_ceiling_led_strip
 
-  - alias: "Ask to turn off power"
-    trigger:
+  - id: ask_to_turn_off_power
+    alias: "Ask to turn off power"
+    triggers:
       trigger: time
       at: "18:00:00"
-    condition:
+    conditions:
       - condition: state
         entity_id: switch.0x943469fffe7169b3
         state: "on"
-    action:
+    actions:
       - action: notify.mobile_app_iphone_kees
         data:
           message: "Turn of power at WFH plug?"
@@ -111,10 +116,10 @@ automation:
 
   - id: attic_airco_off_after_working_hours
     alias: "Attic airco off after working hours"
-    trigger:
+    triggers:
       - trigger: time
         at: "18:00:00"
-    condition:
+    conditions:
       - condition: not
         conditions:
           - condition: state
@@ -123,7 +128,7 @@ automation:
               - "off"
               - "unavailable"
               - "unknown"
-    action:
+    actions:
       - variables:
           keep_on_action: "KEEP_AIRCO_ON_{{ context.id }}"
       - action: notify.mobile_app_iphone_kees
@@ -155,23 +160,25 @@ automation:
           data:
             tag: "attic_airco_off"
 
-  - alias: "Turn off WFH plug notification"
-    trigger:
+  - id: turn_off_wfh_plug_notification
+    alias: "Turn off WFH plug notification"
+    triggers:
       - trigger: event
         event_type: mobile_app_notification_action
         event_data:
           action: "TURN_OFF_WFH_POWER"
-    action:
+    actions:
       - action: homeassistant.turn_off
         entity_id: switch.0x943469fffe7169b3
 
-  - alias: "Keep Attic On Notification Handler"
-    trigger:
+  - id: keep_attic_on_notification_handler
+    alias: "Keep Attic On Notification Handler"
+    triggers:
       - trigger: event
         event_type: mobile_app_notification_action
         event_data:
           action: "KEEP_ATTIC_ON"
-    action:
+    actions:
       - action: input_boolean.turn_on
         entity_id: input_boolean.attic_keep_on_requested
       - action: notify.mobile_app_iphone_kees
@@ -180,13 +187,14 @@ automation:
           data:
             tag: "attic_auto_off"
 
-  - alias: Start Call on Laptop
-    condition:
+  - id: start_call_on_laptop
+    alias: Start Call on Laptop
+    conditions:
       - condition: template
         value_template: "{{ states('device_tracker.iphone_kees') == 'home' }}"
       - condition: template
         value_template: "{{ trigger.from_state.state not in ['InACall', 'InAMeeting', 'InAConferenceCall', 'Presenting'] }}"
-    trigger:
+    triggers:
       - trigger: state
         entity_id: sensor.msteams_kees_status
         to: "InACall"
@@ -199,7 +207,7 @@ automation:
       - trigger: state
         entity_id: sensor.msteams_kees_status
         to: "Presenting"
-    action:
+    actions:
       - action: media_player.media_pause
         target:
           entity_id: media_player.sonos_era_100

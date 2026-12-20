@@ -104,17 +104,17 @@ scene:
 automation:
   - alias: Evening Scene
     id: evening_scene
-    trigger:
+    triggers:
       trigger: time
       at: "18:30:00"
-    condition:
+    conditions:
       - condition: state
         entity_id: light.shellydimmer2_e8db84d2ed82
         state: "on"
       - condition: state
         entity_id: "group.everyone"
         state: "home"
-    action:
+    actions:
       - action: scene.turn_on
         target:
           entity_id: scene.evening
@@ -123,18 +123,18 @@ automation:
 
   - id: 'Cooking Scene Living room'
     alias: 'Cooking Scene Living room'
-    trigger:
-      platform: sun
+    triggers:
+      trigger: sun
       event: sunset
       offset: "-00:45:00"
-    condition:
+    conditions:
       - condition: state
         entity_id: light.shellydimmer2_e8db84d2e4d6
         state: "off"
       - condition: state
         entity_id: "group.everyone"
         state: "home"
-    action:
+    actions:
       - action: scene.turn_on
         target:
           entity_id: scene.cooking
@@ -144,14 +144,14 @@ automation:
 
   - id: 'Eating Scene Living room'
     alias: 'Eating Scene Living room'
-    trigger:
-      platform: time
+    triggers:
+      trigger: time
       at: "17:15:00"
-    condition:
+    conditions:
       - condition: state
         entity_id: "group.everyone"
         state: "home"
-    action:
+    actions:
       - action: scene.turn_on
         target:
           entity_id: scene.eating
@@ -160,7 +160,7 @@ automation:
 
   - id: knop1
     alias: Living Room - Switch 1 (Eating)
-    trigger:
+    triggers:
       - trigger: device
         domain: mqtt
         device_id: abc2b63131dd48f1ae58606c4880e75f
@@ -171,13 +171,13 @@ automation:
       #   entity_id: event.0x00158d0001639d5a_action
       #   attribute: event_type
       #   to: single_left 
-    action:
+    actions:
       - action: homeassistant.turn_on
         entity_id: scene.Eating
 
   - id: knop2
     alias: Living Room - Switch 2 (Evening)
-    trigger:
+    triggers:
       - trigger: device
         domain: mqtt
         device_id: abc2b63131dd48f1ae58606c4880e75f
@@ -187,13 +187,13 @@ automation:
       #   entity_id: event.0x00158d0001639d5a_action
       #   attribute: event_type
       #   to: single_right 
-    action:
+    actions:
       - action: homeassistant.turn_on
         entity_id: scene.evening
 
   - id: knop3
     alias: Living Room - Switch 3 (Kitchen)
-    trigger:
+    triggers:
       - trigger: device
         domain: mqtt
         device_id: 7a59a5aef0f14ada9c1418b4d7a8a00c
@@ -203,14 +203,14 @@ automation:
       #   entity_id: event.0x00158d0001710729_action
       #   attribute: event_type
       #   to: single_left
-    action:
+    actions:
       - action: light.toggle
         data:
           entity_id: light.shellydimmer2_e8db84d2e4d6
 
   - id: knop4
     alias: Living Room - Switch 4 (All off)
-    trigger:
+    triggers:
       - trigger: device
         domain: mqtt
         device_id: 7a59a5aef0f14ada9c1418b4d7a8a00c
@@ -220,13 +220,13 @@ automation:
       #   entity_id: event.0x00158d0001710729_action
       #   attribute: event_type
       #   to: single_right 
-    action:
+    actions:
       - action: homeassistant.turn_on
         entity_id: scene.living_room_lights_off
 
   - id: knop5
     alias: Living Room - Switch 5
-    trigger:
+    triggers:
       - trigger: device
         domain: mqtt
         device_id: 7a59a5aef0f14ada9c1418b4d7a8a00c
@@ -236,7 +236,7 @@ automation:
       #   entity_id: event.0x00158d0001710729_action
       #   attribute: event_type
       #   to: single_both
-    action:
+    actions:
       - action: homeassistant.turn_on
         entity_id: input_boolean.google_goodnight_routine 
       # - action: homeassistant.turn_off
@@ -244,11 +244,11 @@ automation:
 
   - id: LightsOnAutoWhenMotion
     alias: Lights on when motion
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d000222df56_occupancy
         to: "on" 
-    condition:
+    conditions:
       condition: and
       conditions:
         - condition: time
@@ -260,7 +260,7 @@ automation:
         - condition: state
           entity_id: light.shellydimmer2_e8db84d2e4d6
           state: "off"
-    action:
+    actions:
       - action: homeassistant.turn_on
         entity_id: scene.eating
 
@@ -268,7 +268,7 @@ automation:
   # that stays as the fallback if HA or Bluetooth is down.
   - id: coffee_machine_off_when_living_room_empty
     alias: Coffee machine off after 30 min without motion
-    trigger:
+    triggers:
       - trigger: state
         entity_id: binary_sensor.0x00158d000222df56_occupancy
         to: "off"
@@ -277,7 +277,7 @@ automation:
         entity_id: sensor.df_75_a7_27_cb_97_state
         to: "Ready"
         for: "00:30:00"
-    condition:
+    conditions:
       - condition: state
         entity_id: sensor.df_75_a7_27_cb_97_state
         state: "Ready"
@@ -285,14 +285,14 @@ automation:
         entity_id: binary_sensor.0x00158d000222df56_occupancy
         state: "off"
         for: "00:30:00"
-    action:
+    actions:
       - action: button.press
         target:
           entity_id: button.df_75_a7_27_cb_97_switch_off
 
   - id: coffee_machine_off_at_goodnight_or_away
     alias: Coffee machine off at goodnight or when everyone left
-    trigger:
+    triggers:
       - trigger: state
         entity_id: input_boolean.google_goodnight_routine
         to: "on"
@@ -300,7 +300,7 @@ automation:
         entity_id: group.everyone
         to: "not_home"
         for: "00:05:00"
-    condition:
+    conditions:
       - condition: not
         conditions:
           - condition: state
@@ -309,7 +309,7 @@ automation:
               - "Off"
               - "unavailable"
               - "unknown"
-    action:
+    actions:
       - wait_template: "{{ is_state('sensor.df_75_a7_27_cb_97_state', 'Ready') }}"
         timeout: "00:15:00"
         continue_on_timeout: false
@@ -323,14 +323,14 @@ automation:
   - id: beam_spotify_connect_alert
     alias: Alert when Spotify Connect starts playing on the Beam
     mode: single
-    trigger:
+    triggers:
       - trigger: state
         entity_id: media_player.sonos_beam
         to: "playing"
-    condition:
+    conditions:
       - condition: template
         value_template: "{{ state_attr('media_player.sonos_beam', 'source') == 'Spotify Connect' }}"
-    action:
+    actions:
       - variables:
           volume: "{{ (state_attr('media_player.sonos_beam', 'volume_level') | float(0) * 100) | round }}"
           track: >-
@@ -358,12 +358,12 @@ automation:
 
   - id: beam_spotify_connect_stop_action
     alias: Stop the Beam from the Spotify Connect alert
-    trigger:
+    triggers:
       - trigger: event
         event_type: mobile_app_notification_action
         event_data:
           action: STOP_BEAM_SPOTIFY
-    action:
+    actions:
       - action: media_player.media_pause
         target:
           entity_id: media_player.sonos_beam
@@ -377,17 +377,17 @@ automation:
   # (disabled by default), so a registry create means a new device on the LAN.
   - id: new_network_client_alert
     alias: Alert when a new device joins the network
-    trigger:
+    triggers:
       - trigger: event
         event_type: entity_registry_updated
         event_data:
           action: create
-    condition:
+    conditions:
       - condition: template
         value_template: >-
           {{ trigger.event.data.entity_id.startswith('device_tracker.')
              and trigger.event.data.entity_id in integration_entities('unifi') }}
-    action:
+    actions:
       - action: notify.mobile_app_iphone_kees
         data:
           title: "New device on the network"
@@ -409,14 +409,14 @@ automation:
 
   - alias: Auto off
     id: off_scene_automation
-    trigger:
-      platform: time
+    triggers:
+      trigger: time
       at: "22:15:00"
-    condition:
+    conditions:
       - condition: state
         entity_id: "group.everyone"
         state: "not_home"
-    action:
+    actions:
       - action: scene.turn_on
         target:
           entity_id: scene.living_room_lights_off
@@ -425,12 +425,12 @@ automation:
 
   - alias: Confirm Thermostat
     id: confirm_thermostat
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: climate.toon_thermostat
         attribute: hvac_action
         to: heating
-    condition:
+    conditions:
       condition: and
       conditions:
         - condition: template
@@ -439,7 +439,7 @@ automation:
           value_template: "{{ states('device_tracker.iphone_van_jasmijn') != 'home' }}"
         - condition: template
           value_template: "{{ states('device_tracker.iphone_kees') != 'home' }}"
-    action:
+    actions:
     - action: notify.phones_kees_marleen
       data:
         message: "CV gaat aan en er is niemand thuis"
@@ -455,37 +455,40 @@ automation:
               title: "Home"
               icon: "sfsymbols:house.fill"
 
-  - alias: "Heating away"
-    trigger:
-      - platform: event
+  - id: heating_away
+    alias: "Heating away"
+    triggers:
+      - trigger: event
         event_type: mobile_app_notification_action
         event_data:
           action: "HEATING_AWAY"
-    action:
+    actions:
       - action: climate.set_preset_mode
         entity_id: climate.toon_thermostat
         data:
           preset_mode: "away"
 
-  - alias: "Heating comfort"
-    trigger:
-      - platform: event
+  - id: heating_comfort
+    alias: "Heating comfort"
+    triggers:
+      - trigger: event
         event_type: mobile_app_notification_action
         event_data:
           action: "HEATING_COMFORT"
-    action:
+    actions:
       - action: climate.set_preset_mode
         entity_id: climate.toon_thermostat
         data:
           preset_mode: "comfort"
 
-  - alias: "Heating home"
-    trigger:
-      - platform: event
+  - id: heating_home
+    alias: "Heating home"
+    triggers:
+      - trigger: event
         event_type: mobile_app_notification_action
         event_data:
           action: "HEATING_HOME"
-    action:
+    actions:
       - action: climate.set_preset_mode
         entity_id: climate.toon_thermostat
         data:
@@ -493,41 +496,41 @@ automation:
 
   - id: trapkast_door_open
     alias: Trapkast Door Open
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d000ad82338_contact
         to: "on"
-    action:
+    actions:
       - action: switch.turn_on
         data:
           entity_id: switch.shellyplus1_80646fdaacf0_switch_0
 
   - id: trapkast_door_closed
     alias: Trapkast Door Closed
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d000ad82338_contact
         to: "off"
-    action:
+    actions:
       - action: switch.turn_off
         data:
           entity_id: switch.shellyplus1_80646fdaacf0_switch_0
 
   - alias: Daily reset goodnight routine
     id: daily_reset_goodnight_routine
-    trigger:
+    triggers:
       trigger: time
       at: "07:30:00"
-    action:
+    actions:
       - action: homeassistant.turn_off
         entity_id: input_boolean.google_goodnight_routine
 
   - id: google_goodnight_routine
-    trigger:
+    triggers:
       - trigger: state
         entity_id: input_boolean.google_goodnight_routine
         to: "on"
-    action:
+    actions:
       - action: homeassistant.turn_off
         entity_id:
           - light.shellydimmer2_e8db84d2e4d6
@@ -535,7 +538,7 @@ automation:
           - light.shellyplusrgbwpm_d8132add30ac_rgbw_light_0
       - action: light.turn_on
         entity_id: light.shellydimmer2_e8db84d2ed82
-        data_template:
+        data:
           brightness: "10"
       - delay: "00:00:30"
       - action: light.turn_off
@@ -551,13 +554,13 @@ script:
     alias: "Sonos TTS script"
     sequence:
       - action: sonos.snapshot
-        data_template:
+        data:
           entity_id: "{{ sonos_entity }}"
       - action: sonos.unjoin
-        data_template:
+        data:
           entity_id: "{{ sonos_entity }}"
       - action: media_player.volume_set
-        data_template:
+        data:
           entity_id: "{{ sonos_entity }}"
           volume_level: "{{ volume }}"
       - action: tts.speak
@@ -569,5 +572,5 @@ script:
           language: nl-NL
       - delay: "00:00:08"
       - action: sonos.restore
-        data_template:
+        data:
           entity_id: "{{ sonos_entity }}"

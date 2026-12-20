@@ -1,7 +1,7 @@
 automation:
   - id: "VoordeurNotificatieNiemandThuis"
     alias: Voordeur of schuur open / niemand thuis
-    condition:
+    conditions:
       condition: and
       conditions:
         - condition: template
@@ -10,34 +10,34 @@ automation:
           value_template: "{{ states('device_tracker.iphone_van_jasmijn') != 'home' }}"
         - condition: template
           value_template: "{{ states('device_tracker.iphone_kees') != 'home' }}"
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d000208e0e0_contact
         to: "on"
         for:
           seconds: 2
-    action:
-      - service: notify.phones_kees_marleen
-        data_template:
+    actions:
+      - action: notify.phones_kees_marleen
+        data:
           title: "Voordeur open en niemand thuis"
           message: "Hoe kan dat?"
 
   - id: "VoordeurNotificatieTeLangOpen"
     alias: Voordeur te lang open
-    trigger:
-      - platform: state
+    triggers:
+      - trigger: state
         entity_id: binary_sensor.0x00158d000208e0e0_contact
         to: "on"
         for:
           minutes: 2
-    action:
-      - service: camera.snapshot
+    actions:
+      - action: camera.snapshot
         target:
           entity_id: camera.amcrest_camera
         data:
           filename: '/media/motion/front_door_open_too_long_latest.png'
-      - service: notify.phones_kees_marleen
-        data_template:
+      - action: notify.phones_kees_marleen
+        data:
           title: "Voordeur meer dan 2 minuten open"
           message: "Misschien vergeten dicht te doen?"
           data:

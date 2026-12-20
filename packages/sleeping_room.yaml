@@ -1,9 +1,10 @@
 automation:
-  - alias: "Airco reminder at 20:00"
-    trigger:
-      platform: time
+  - id: airco_reminder_at_20_00
+    alias: "Airco reminder at 20:00"
+    triggers:
+      trigger: time
       at: "20:00:00"
-    condition:
+    conditions:
       condition: and
       conditions:
         - condition: numeric_state
@@ -12,8 +13,8 @@ automation:
         - condition: numeric_state
           entity_id: sensor.rotterdam_temperature
           above: 20
-    action:
-      - service: notify.phones_kees_marleen
+    actions:
+      - action: notify.phones_kees_marleen
         data:
           title: "🌡️ Airco Reminder"
           message: "Het is {{ states('sensor.0x00158d0001f5358e_temperature') }}°C in de slaapkamer. Tijd om de airco aan te zetten!"
