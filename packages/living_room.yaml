@@ -14,12 +14,6 @@ homeassistant:
       friendly_name: "Living Room - Cabinet Lights"
       icon: mdi:file-cabinet
     
-    # light.0xb4e3f9fffea52bae:
-    #   friendly_name: "Bench Electra"
-    #   icon: mdi:dog
-
-    # light.0x00158d00097057c6:
-    #   friendly_name: Bench bulb
 
       
 input_boolean:
