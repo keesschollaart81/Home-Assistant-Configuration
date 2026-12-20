@@ -44,8 +44,6 @@ cards:
     entities:
       - entity: binary_sensor.0x00158d0002e2ab4d_occupancy
         name: "Hallway"
-      - entity: binary_sensor.showering
-        name: "Showering"  
       - entity: binary_sensor.0x00158d0002e2e35e_occupancy
         name: "Bathroom Occupancy"
       - entity: binary_sensor.0x00158d0003120fb3_contact

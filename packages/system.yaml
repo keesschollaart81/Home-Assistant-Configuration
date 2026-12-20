@@ -1,19 +1,7 @@
 homeassistant:
   customize:
-    binary_sensor.burner_status:
-      friendly_name: CV
-          
-    sensor.gas_today:
-      friendly_name: Gas
-          
-    sensor.power_today:
-      friendly_name: Electra
-          
-    climate.thermostat:
+    climate.toon_thermostat:
       friendly_name: Toon
-        
-    sensor.rotterdam_condition:
-      friendly_name: Outside Today
 
     sensor.rotterdam_temperature:
       friendly_name: Outside Today
@@ -59,18 +47,16 @@ automation:
           name: "Automated Backup"
           homeassistant: true
           addons:
-            - 7be23ff5_dropbox_sync
             - core_git_pull
             - a0d7b954_ssh
             - a0d7b954_vscode
-            - 7ad98f9c_zigbee2mqtt
-            - a0d7b954_unifi
-            - addons_local
+            - 45df7312_zigbee2mqtt
             - core_duckdns
             - core_mariadb
             - core_mosquitto
             - core_samba
-            - core_ssh
+            - core_piper
+            - core_whisper
           folders:
             - share
             - ssl
@@ -79,11 +65,6 @@ automation:
         data:
             title: "Snapshot created"
             message: "Created backup of HA"
-      - service: hassio.addon_stdin
-        data:
-          addon: "7be23ff5_dropbox_sync"
-          input:
-            command: "upload" 
       - service: shell_command.clean_up
 
   - alias: Daily cleanup photos

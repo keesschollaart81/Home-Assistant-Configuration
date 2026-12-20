@@ -1,13 +1,5 @@
 homeassistant:
   customize:
-    light.bank:
-      friendly_name: Couch lamp
-      icon: mdi:lamp
-
-    light.staandelamp:
-      friendly_name: Standing lamp
-      icon: mdi:floor-lamp
-
     light.shellydimmer2_e8db84d2e4d6:
       friendly_name: Kitchen
       icon: mdi:ceiling-light
@@ -25,13 +17,13 @@ homeassistant:
     sensor.0x00158d000222df56_battery:
       friendly_name: Living Room - Motion Sensor Battery
 
-    sensor.0x00158d0001639d5a_click:
+    event.0x00158d0001639d5a_action:
       friendly_name: Living Room - Switch Left
 
     sensor.0x00158d0001639d5a_battery:
       friendly_name: Living Room - Switch Left Battery
 
-    sensor.0x00158d0001710729_click:
+    event.0x00158d0001710729_action:
       friendly_name: Living Room - Switch Right
 
     sensor.0x00158d0001710729_battery:
@@ -118,18 +110,12 @@ light:
   - platform: group
     name: Livingroom
     entities:
-      - light.staandelamp
-      - light.bank
       - light.shellydimmer2_e8db84d2ed82
       - light.shellydimmer2_e8db84d2e4d6
       - light.0x00158d00058d0cdf
       - light.0x00158d0004f819c9_light
       - light.shellyplusrgbwpm_d8132add30ac_rgbw_light_0
       
-# home_connect_alt:
-#   client_id: !secret home_connect_client_id
-#   client_secret: !secret home_connect_client_secret 
-
 scene:
   - name: Evening
     entities: 
@@ -630,8 +616,6 @@ automation:
     action:
       - action: homeassistant.turn_off
         entity_id:
-          - light.staandelamp
-          - light.bank 
           - light.shellydimmer2_e8db84d2e4d6
           - light.0x00158d0004f819c9_light
           - light.shellyplusrgbwpm_d8132add30ac_rgbw_light_0
@@ -662,29 +646,14 @@ script:
         data_template:
           entity_id: "{{ sonos_entity }}"
           volume_level: "{{ volume }}"
-      - action: tts.google_translate_say
-        data_template:
-          entity_id: "{{ sonos_entity }}"
+      - action: tts.speak
+        target:
+          entity_id: tts.google_cloud
+        data:
+          media_player_entity_id: "{{ sonos_entity }}"
           message: "{{ message }}"
+          language: nl-NL
       - delay: "00:00:08"
       - action: sonos.restore
         data_template:
           entity_id: "{{ sonos_entity }}"
-
-# climate:
-#   - platform: toon_climate
-#     host: eneco-001-039306.localdomain
-
-# sensor:
-#   - platform: toon_smartmeter
-#     host: eneco-001-039306.localdomain
-#     resources:
-#       - gasused
-#       - gasusedcnt
-#       - elecusageflowpulse
-#       - elecusagecntpulse
-#       - elecusageflowlow
-#       - elecusagecntlow
-#       - elecusageflowhigh
-#       - elecusagecnthigh
-#       - heat

@@ -25,14 +25,7 @@ google_assistant:
       expose: true
       aliases:
         - Hal beneden
-    light.attic:
-      name: Zolder
-    light.bank:
-      name: Bank
-      expose: true
-      aliases:
-        - Raam
-    light.hallway_1st_floor_dimmer_light:
+    light.hallway_1st_floor_light:
       name: Hal boven
       expose: true
       aliases:
@@ -46,12 +39,6 @@ google_assistant:
       expose: true
       aliases:
         - Eettafel
-    light.staandelamp:
-      name: Staande lamp
-      expose: true
-      aliases:
-        - Staand
-        - Hoek van de kamer
     scene.eating:
       name: eten
       expose: true
@@ -63,10 +50,10 @@ google_assistant:
       aliases:
         - avonds
         - avond
-    climate.thermostat:
+    climate.toon_thermostat:
       name: Toon
       expose: true
-    switch.doorbell_buzzer_enabled_2:
+    switch.doorbell_buzzer_enabled:
       name: Deurbel
       expose: true
       aliases:

@@ -33,7 +33,7 @@ automation:
     action:
       - service: camera.snapshot
         target:
-          entity_id: camera.front_door_camera
+          entity_id: camera.amcrest_camera
         data:
           filename: '/media/motion/front_door_open_too_long_latest.png'
       - service: notify.phones_kees_marleen

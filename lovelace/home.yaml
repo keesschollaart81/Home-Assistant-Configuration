@@ -127,10 +127,6 @@ cards:
     entities: 
       - entity: sensor.rotterdam_temperature
         name: "Outside"
-      - entity: sensor.toon_current_temperature
-        name: "Toon Current"
-      - entity: sensor.toon_target_temperature
-        name: "Toon Target"
       - entity: sensor.0x00158d0004a0166e_temperature
         name: "Living Room Sensor"
       - entity: climate.toon_thermostat

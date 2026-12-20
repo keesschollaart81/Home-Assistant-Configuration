@@ -5,14 +5,11 @@ homeassistant:
   elevation: 0
   unit_system: metric
   time_zone: Europe/Amsterdam
-  customize: !include customize.yaml
   packages: !include_dir_named packages
   auth_providers:
     - type: homeassistant
   internal_url: !secret internal_url  
   external_url: !secret external_url 
-
-# history: !include history.yaml
 
 template:
   - sensor:
@@ -49,9 +46,9 @@ energy:
 lovelace:
   resource_mode: yaml
   resources:
-    - url: /hacsfiles/banner-card/banner-card.js?v=1
+    - url: /local/community/banner-card/banner-card.js?v=1
       type: module
-    - url: /hacsfiles/simple-thermostat/simple-thermostat.js?v=1
+    - url: /local/community/simple-thermostat/simple-thermostat.js?v=1
       type: module
   dashboards:
     lovelace:
@@ -60,8 +57,6 @@ lovelace:
       title: Overview
       icon: mdi:view-dashboard
       show_in_sidebar: true
-
-# discovery:
 
 recorder:
   db_url: !secret recorder_db_url
@@ -76,39 +71,8 @@ logger:
     axis.interfaces.event_manager: error
 
 sun:
-  # - platform: local_file
-  #   name: backyard_latest
-
-# stream:
-
-tts:
-  - platform: google_translate
-    language: "nl"
-    # base_url: https://schollaartthuis.duckdns.org:8123
-  - platform: microsoft
-    api_key: !secret cogntive_services_api_key
-    language: en-us
-    gender: Female
-    type: JessaRUS
-    rate: 20
-    volume: -50
-    pitch: high
-    contour: (0, 0) (100, 100)
 
 cloud:
-
-#mqtt:
-  # broker: core-mosquitto
-  # username: hassio
-  # password: !secret mqtt
-  # discovery: true
-  # discovery_prefix: homeassistant
-  # birth_message:
-  #   topic: "hass/status"
-  #   payload: "online"
-  # will_message:
-  #   payload: "offline"
-  #   topic: "hass/status"
 
 person:
   - name: Kees
@@ -152,15 +116,6 @@ amcrest:
     username: admin
     password: !secret doorbell_password
     binary_sensors: 
-
-# samsungtv:
-#   - host: samsung.localdomain
-
-# tuya:
-#   username: !secret TuyaUsername
-#   password: !secret TuyaPassword
-#   country_code: 31
-#   platform: smart_life
 
 shell_command:
   clean_up: /config/shell_commands/clean-up.sh
