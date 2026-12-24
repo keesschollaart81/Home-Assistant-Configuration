@@ -72,14 +72,14 @@ automation:
       data:
         entity_id: timer.hallway_lights_off_in
     # Chime on the living room Sonos. As an announcement it plays over any
-    # music, which resumes afterwards. The full external URL is used because
-    # HA only serves HTTPS and Sonos needs a valid certificate.
+    # music, which resumes afterwards. HA turns the relative path into a
+    # full URL using internal_url.
     - action: media_player.play_media
       continue_on_error: true
       target:
         entity_id: media_player.sonos_beam
       data:
-        media_content_id: "https://schollaartthuis.duckdns.org:8123/local/sounds/doorbell.mp3"
+        media_content_id: "/local/sounds/doorbell.mp3"
         media_content_type: music
         announce: true
         extra:
