@@ -64,14 +64,27 @@ automation:
           event: "CallNoAnswered"
           payload:
             action: "Start"
-    actions: 
+    actions:
     - action: light.turn_on
       data:
-        entity_id: light.hall_light 
+        entity_id: light.hall_light
     - action: timer.start
       data:
         entity_id: timer.hallway_lights_off_in
- 
+    # Chime on the living room Sonos. As an announcement it plays over any
+    # music, which resumes afterwards. The full external URL is used because
+    # HA only serves HTTPS and Sonos needs a valid certificate.
+    - action: media_player.play_media
+      continue_on_error: true
+      target:
+        entity_id: media_player.sonos_beam
+      data:
+        media_content_id: "https://schollaartthuis.duckdns.org:8123/local/sounds/doorbell.mp3"
+        media_content_type: music
+        announce: true
+        extra:
+          volume: 40
+
   - id: 'LightOffInHallwayWhenNoActivity'
     alias: Disable lights in hallway when there is no activity
     triggers:
