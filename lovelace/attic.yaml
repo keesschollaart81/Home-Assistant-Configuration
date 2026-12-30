@@ -27,6 +27,7 @@ cards:
               perform_action: light.turn_off
               target:
                 entity_id: light.attic_ceiling_led_strip
+      - light.attic_desk_bulb
       - switch.0x943469fffe7169b3
       - switch.0x84ba20fffe6ac289
       - binary_sensor.0x842e14fffe4b54f2_occupancy

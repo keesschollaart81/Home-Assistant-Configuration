@@ -1,11 +1,14 @@
 light:
   - platform: group
     name: Attic Ceiling & LED Strip
+    # Also the desk bulb: an on/off-only IKEA plug, shown as a light through
+    # the switch_as_x helper. The group's colour settings don't apply to it.
     entities:
       - light.0x0017880108ca5f8e_light
       - light.0x001788010929be34_light
       - light.0x0017880108c51275_light
       - light.0x00124b002116c339_light
+      - light.attic_desk_bulb
 
   - platform: group
     name: Attic Ceiling Lights
