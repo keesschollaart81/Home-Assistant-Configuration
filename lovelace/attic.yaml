@@ -5,14 +5,31 @@ cards:
     type: entities
     title: Attic
     entities:
-      - scene.colorfull_attic
-      - scene.white_attic
+      - type: buttons
+        entities:
+          - entity: script.attic_lights_warm
+            name: Warm white
+            icon: mdi:lightbulb-on
+            tap_action:
+              action: perform-action
+              perform_action: script.attic_lights_warm
+          - entity: script.attic_lights_cold
+            name: Cold white
+            icon: mdi:lightbulb-on-outline
+            tap_action:
+              action: perform-action
+              perform_action: script.attic_lights_cold
+          - entity: light.attic_ceiling_led_strip
+            name: "Off"
+            icon: mdi:lightbulb-off
+            tap_action:
+              action: perform-action
+              perform_action: light.turn_off
+              target:
+                entity_id: light.attic_ceiling_led_strip
       - switch.0x943469fffe7169b3
       - switch.0x84ba20fffe6ac289
       - binary_sensor.0x842e14fffe4b54f2_occupancy
-      - entity: light.attic_ceiling_lights
-        name: "Attic Ceiling Lights"
-      - light.attic_ceiling_led_strip
   - id: sonos_player
     type: media-control
     entity: media_player.sonos_era_100

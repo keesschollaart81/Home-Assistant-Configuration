@@ -72,8 +72,12 @@ automation:
       entity_id: binary_sensor.0x842e14fffe4b54f2_occupancy
       to: "on"
     actions:
-      - action: light.turn_on
-        entity_id: light.attic_ceiling_led_strip
+      - if:
+          - condition: state
+            entity_id: light.attic_ceiling_led_strip
+            state: "off"
+        then:
+          - action: script.attic_lights_warm
       - action: input_boolean.turn_off
         entity_id: input_boolean.attic_keep_on_requested
 
@@ -85,8 +89,7 @@ automation:
         not_from: [unavailable, unknown]
         not_to: [unavailable, unknown]
     actions:
-      - action: light.toggle
-        entity_id: light.attic_ceiling_led_strip
+      - action: script.attic_lights_toggle
 
   - id: turn_off_the_lights_after_working_hours
     alias: "Turn off the lights after working hours"
@@ -238,6 +241,46 @@ automation:
   #         entity_id: media_player.sonos_era_100
 
 script:
+  # The attic lights always come on warm white. Cold white is only set on
+  # purpose, from the dashboard.
+  attic_lights_warm:
+    alias: "Attic - Lights warm white"
+    icon: mdi:lightbulb-on
+    sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.attic_ceiling_led_strip
+        data:
+          color_temp_kelvin: 2700
+          brightness_pct: 100
+
+  attic_lights_cold:
+    alias: "Attic - Lights cold white"
+    icon: mdi:lightbulb-on-outline
+    sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.attic_ceiling_led_strip
+        data:
+          color_temp_kelvin: 6500
+          brightness_pct: 100
+
+  attic_lights_toggle:
+    alias: "Attic - Toggle lights"
+    icon: mdi:lightbulb
+    mode: queued
+    sequence:
+      - if:
+          - condition: state
+            entity_id: light.attic_ceiling_led_strip
+            state: "on"
+        then:
+          - action: light.turn_off
+            target:
+              entity_id: light.attic_ceiling_led_strip
+        else:
+          - action: script.attic_lights_warm
+
   attic_play_qmusic:
     alias: "Attic - Play Q-Music"
     icon: mdi:radio
@@ -269,43 +312,6 @@ script:
           entity_id: media_player.sonos_era_100
 
 scene:
-  - name: Colorfull Attic
-    entities:
-      light.0x0017880108ca5f8e_light:
-        state: "on"
-        xy_color: [0.14, 0.0]
-        brightness: 255
-      light.0x001788010929be34_light:
-        state: "on"
-        xy_color: [0.7, 0.3]
-        brightness: 255
-      light.0x0017880108c51275_light:
-        state: "on"
-        xy_color: [0.3, 0.3]
-        brightness: 255
-      light.0x00124b002116c339_light:
-        state: "on"
-        xy_color: [0.7, 0.3]
-        brightness: 255
-
-  - name: White Attic
-    entities:
-      light.0x0017880108ca5f8e_light:
-        state: "on"
-        xy_color: [0.3, 0.3]
-        brightness: 255
-      light.0x001788010929be34_light:
-        state: "on"
-        xy_color: [0.3, 0.3]
-        brightness: 255
-      light.0x0017880108c51275_light:
-        state: "on"
-        xy_color: [0.3, 0.3]
-        brightness: 255
-      light.0x00124b002116c339_light:
-        state: "on"
-        xy_color: [0.3, 0.3]
-        brightness: 255
   - name: PowerSavingOn
     entities:
       switch.0x943469fffe716cf4:
