@@ -252,9 +252,21 @@ script:
     sequence:
       - action: light.turn_on
         target:
-          entity_id: light.attic_ceiling_led_strip
+          entity_id:
+            - light.0x0017880108ca5f8e_light
+            - light.0x001788010929be34_light
+            - light.0x0017880108c51275_light
+            - light.attic_desk_bulb
         data:
           color_temp_kelvin: 2700
+          brightness_pct: 100
+      # The LED strip stays dark on colour temperature commands: only its RGB
+      # channels light up. So it gets the same white as an xy colour instead.
+      - action: light.turn_on
+        target:
+          entity_id: light.0x00124b002116c339_light
+        data:
+          xy_color: [0.46, 0.41]
           brightness_pct: 100
 
   attic_lights_cold:
@@ -263,9 +275,21 @@ script:
     sequence:
       - action: light.turn_on
         target:
-          entity_id: light.attic_ceiling_led_strip
+          entity_id:
+            - light.0x0017880108ca5f8e_light
+            - light.0x001788010929be34_light
+            - light.0x0017880108c51275_light
+            - light.attic_desk_bulb
         data:
           color_temp_kelvin: 6500
+          brightness_pct: 100
+      # The LED strip stays dark on colour temperature commands: only its RGB
+      # channels light up. So it gets the same white as an xy colour instead.
+      - action: light.turn_on
+        target:
+          entity_id: light.0x00124b002116c339_light
+        data:
+          xy_color: [0.313, 0.329]
           brightness_pct: 100
 
   attic_lights_toggle:
